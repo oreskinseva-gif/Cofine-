@@ -24,4 +24,12 @@ pluginManagement {
     }
 }
 
+// Make Maven Central the first repository for every project.
+// ForgeGradle adds maven.minecraftforge.net as the first repository when its
+// plugin is applied; if that mirror is missing an artifact, Gradle does not
+// fall back to Maven Central for it. Register Maven Central before plugins run.
+gradle.beforeProject { project ->
+    project.repositories.mavenCentral()
+}
+
 rootProject.name = 'cofine'
