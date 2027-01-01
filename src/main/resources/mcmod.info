@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "cofine",
+    "name": "Cofine Client",
+    "description": "Cofine - Minecraft 1.8.9 Forge client based on NightX-Client, with BedESP from CrossSine.",
+    "version": "${version}",
+    "mcversion": "1.8.9",
+    "url": "https://github.com/Aspw-w/NightX-Client",
+    "authorList": [
+      "Cofine (fork of NightX by As_pw)"
+    ],
+    "screenshots": [],
+    "dependencies": []
+  }
+]

@@ -1,0 +1,126 @@
+package net.aspw.client.injection.forge.mixins.entity;
+
+import net.minecraft.block.Block;
+import net.minecraft.crash.CrashReportCategory;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.BlockPos;
+import net.minecraft.world.World;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+
+import java.util.Random;
+
+@Mixin(Entity.class)
+public abstract class MixinEntity {
+
+    @Shadow
+    public double posX;
+    @Shadow
+    public double posY;
+    @Shadow
+    public double posZ;
+    @Shadow
+    public float rotationPitch;
+    @Shadow
+    public float rotationYaw;
+    @Shadow
+    public Entity ridingEntity;
+    @Shadow
+    public double motionX;
+    @Shadow
+    public double motionY;
+    @Shadow
+    public double motionZ;
+    @Shadow
+    public boolean onGround;
+    @Shadow
+    public boolean isAirBorne;
+    @Shadow
+    public boolean noClip;
+    @Shadow
+    public World worldObj;
+    @Shadow
+    public boolean isInWeb;
+    @Shadow
+    public float stepHeight;
+    @Shadow
+    public boolean isCollidedHorizontally;
+    @Shadow
+    public boolean isCollidedVertically;
+    @Shadow
+    public boolean isCollided;
+    @Shadow
+    public float distanceWalkedModified;
+    @Shadow
+    public float distanceWalkedOnStepModified;
+    @Shadow
+    public int fireResistance;
+    @Shadow
+    public int timeUntilPortal;
+    @Shadow
+    public float width;
+    @Shadow
+    protected Random rand;
+    @Shadow
+    protected boolean inPortal;
+    @Shadow
+    private int nextStepDistance;
+    @Shadow
+    private int fire;
+
+    @Shadow
+    public abstract boolean isSprinting();
+
+    @Shadow
+    public abstract AxisAlignedBB getEntityBoundingBox();
+
+    @Shadow
+    public abstract void setEntityBoundingBox(AxisAlignedBB bb);
+
+    @Shadow
+    public abstract float getDistanceToEntity(Entity entityIn);
+
+    @Shadow
+    public abstract boolean isInWater();
+
+    @Shadow
+    public abstract boolean isRiding();
+
+    @Shadow
+    protected abstract void dealFireDamage(int amount);
+
+    @Shadow
+    public abstract boolean isWet();
+
+    @Shadow
+    public abstract void addEntityCrashInfo(CrashReportCategory category);
+
+    @Shadow
+    protected abstract void doBlockCollisions();
+
+    @Shadow
+    protected abstract void playStepSound(BlockPos pos, Block blockIn);
+
+    public int getNextStepDistance() {
+        return nextStepDistance;
+    }
+
+    public void setNextStepDistance(int nextStepDistance) {
+        this.nextStepDistance = nextStepDistance;
+    }
+
+    public int getFire() {
+        return fire;
+    }
+
+    @Shadow
+    public abstract void setFire(int seconds);
+
+    @Shadow
+    protected abstract boolean getFlag(int p_getFlag_1_);
+
+    @Shadow
+    public void moveEntity(double x, double y, double z) {
+    }
+}
